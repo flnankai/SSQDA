@@ -1,0 +1,6 @@
+{
+  "n_train_per_class": 200,
+  "n_test_per_class": 5000,
+  "folds": 5,
+  "method_options": {}
+}

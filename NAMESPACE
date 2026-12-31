@@ -1,0 +1,5 @@
+export(ssqda)
+export(ssqda_scripts)
+S3method(predict,ssqda)
+S3method(print,ssqda)
+importFrom(stats,predict)

@@ -1,0 +1,22 @@
+SSQDA is distributed under GNU GPL version 2. The following components
+retain their original authorship and license terms.
+
+DAP
+Tianying Wang and Irina Gaynanova, DAP 1.0.
+https://github.com/irinagain/DAP/tree/72db37208da2360857fb70d026629e9b4571fcad
+The original C kernel by Irina Gaynanova (July 2017) is included as
+engine/sources_sparse/dap_core/ProjWithS_standardized.c. The kernel and
+engine/methods_sparse_qda.py are available under GPL version 2 or later.
+See the README.txt and COPYING in that directory.
+
+SSDA
+Yuqing Pan, Qing Mai and Xin Zhang, TULIP 1.0.2.
+https://github.com/cran/TULIP
+The Python implementation in engine/methods_rank.py was developed with
+reference to the TULIP routines for SeSDA, DSDA and prediction. It is
+distributed under GPL version 2 only. See engine/sources_rank/LICENSE_GPL-2.
+The original TULIP R package is available separately.
+
+Method references and tuning grids are in engine/rank_sources.json and
+engine/sparse_qda_sources.json. External Python and R dependencies and
+the UCI ISOLET data are obtained separately under their respective terms.

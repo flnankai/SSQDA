@@ -1,0 +1,18 @@
+Package: SSQDA
+Type: Package
+Title: Spatial-Sign Based Sparse Quadratic Discriminant Analysis
+Version: 1.0.0
+Authors@R: c(
+    person("Anqing", "Shen", role = "aut"),
+    person("Long", "Feng", email = "flnankai@nankai.edu.cn", role = c("aut", "cre")))
+Description: Fits sparse quadratic discriminant rules using spatial medians,
+    spatial-sign scatter matrices and Huber estimates of covariance traces.
+    Supports relative penalties, stratified cross-validation, prediction
+    and reference-class comparisons for multiple groups. The accompanying
+    replication scripts cover the simulation study and the ISOLET analysis.
+License: GPL-2
+Encoding: UTF-8
+Depends: R (>= 4.1.0)
+Imports: stats
+URL: https://github.com/flnankai/SSQDA
+BugReports: https://github.com/flnankai/SSQDA/issues

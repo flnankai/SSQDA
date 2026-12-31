@@ -1,0 +1,15 @@
+Shared Python interface
+
+Each classifier module provides METHODS and
+fit_path(X, y, method, seed, config=None, selected_id=None).
+
+X contains fitting rows, y contains integer labels 0 and 1. Passing a
+selected_id requests one candidate for a full-training refit. With no
+selected_id the method yields its ordered tuning path. Each result holds
+a candidate_id, parameters, a status, a model and diagnostics. A successful
+model supplies predict(Xnew). The study drivers use the same fold partition
+for all tuned methods and break validation ties by the original grid order.
+
+The direct-method drivers also call the numerical routines separately
+to share fits between candidates. The simulation and ISOLET directories
+specify the corresponding grids, eligibility rules and refit policies.

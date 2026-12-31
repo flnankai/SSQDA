@@ -1,0 +1,5 @@
+^\.git.*$
+^COPYING$
+^README\.md$
+^inst/reproduction/(data|output|simulation-results|results|\.venv)(/|$)
+^inst/reproduction/.*(__pycache__|\.pyc$|\.so$|\.dll$|\.dylib$|build_manifest\.json$)

@@ -1,0 +1,131 @@
+{
+  "DA-QDA": {
+    "reference": "Jiang, B., Wang, X. and Leng, C. (2018). A Direct Approach for Sparse Quadratic Discriminant Analysis. JMLR 19(31):1-37.",
+    "paper_url": "https://www.jmlr.org/papers/v19/17-285.html",
+    "original_formula_locations": [
+      "Section 2.1 equation (2), Proposition 1 and ADMM updates",
+      "Section 2.2 equation (8)",
+      "Section 3.4 empirical intercept minimization",
+      "Section 4 fivefold joint tuning"
+    ],
+    "objective_quadratic": "Min_B 0.5 tr(B^T S0 B S1) - tr(B(S0-S1)) + lambda_D sum_ij |B_ij|; no symmetry constraint. After optimization Dhat=(B+B^T)/2.",
+    "objective_linear": "Min_b 0.5 b^T(S0+S1)b - gamma^T b + lambda_b ||b||_1, gamma=4(mu0-mu1)+(S0-S1)Dhat(mu0-mu1).",
+    "grid": {
+      "quadratic_lambda_ratios": [
+        1.0,
+        0.7168711644368864,
+        0.5139042664010974,
+        0.36840314986403866,
+        0.26409759502525015,
+        0.18932395047073233,
+        0.13572088082974532,
+        0.09729438587881939,
+        0.06974753969812103,
+        0.05
+      ],
+      "linear_lambda_ratios": [
+        1.0,
+        0.5492802716530589,
+        0.30170881682725814,
+        0.16572270086699936,
+        0.09102821015130401,
+        0.05
+      ],
+      "quadratic_lambda_max": "max |S0-S1|",
+      "linear_lambda_max": "max |gamma| for the corresponding fitted quadratic candidate",
+      "candidate_count": 60
+    }
+  },
+  "SQDA": {
+    "reference": "Li, Q. and Shao, J. (2015). Sparse quadratic discriminant analysis for high dimensional data. Statistica Sinica 25:457-473. DOI 10.5705/ss.2013.150.",
+    "paper_url": "https://www3.stat.sinica.edu.tw/sstest/j25n2/j25n22/j25n22.html",
+    "original_formula_locations": [
+      "Equation (2.3), p460",
+      "Section 3 equations (3.4)--(3.6), pp463--465",
+      "Section 4 noninvertible-covariance ridge convention, p469"
+    ],
+    "grid": {
+      "fractions": [
+        1.0,
+        0.75,
+        0.5,
+        0.25,
+        0.0
+      ],
+      "mean_max": "max_j |mu1_j-mu0_j|",
+      "difference_max": "max_ij |S1_ij-S0_ij|",
+      "offdiag_max": "max over both classes and i!=j of |Sk_ij|",
+      "candidate_count": 125,
+      "factorization_reuse": "Only 25 covariance pairs are factored; the five mean-threshold variants reuse each pair."
+    }
+  },
+  "DAP": {
+    "reference": "Gaynanova, I. and Wang, T. (2019). Sparse quadratic classification rules via linear dimension reduction. Journal of Multivariate Analysis 169:278-299. DOI 10.1016/j.jmva.2018.09.011.",
+    "paper_url": "https://doi.org/10.1016/j.jmva.2018.09.011",
+    "author_repository": "https://github.com/irinagain/DAP",
+    "author_license": "GPL (>=2)",
+    "original_formula_locations": [
+      "Section 2.3 equation (6)",
+      "Section 2.4 standardized block updates",
+      "Section 2.2 rule (4) and rank-one Remark 1"
+    ],
+    "objective": "Min_{V=[v0,v1]} ||X0 v0-1||^2/(2n0)+||X1 v1+1||^2/(2n1)+lambda sum_j sqrt(v0_j^2+v1_j^2), after overall centering and class-specific RMS column standardization.",
+    "grid": {
+      "lambda_ratios": [
+        1.0,
+        0.9540954763499939,
+        0.9102981779915219,
+        0.8685113737513526,
+        0.8286427728546845,
+        0.79060432109077,
+        0.7543120063354617,
+        0.719685673001152,
+        0.6866488450043001,
+        0.655128556859551,
+        0.6250551925273973,
+        0.5963623316594643,
+        0.5689866029018297,
+        0.5428675439323861,
+        0.5179474679231211,
+        0.4941713361323835,
+        0.4714866363457394,
+        0.4498432668969446,
+        0.4291934260128778,
+        0.40949150623804254,
+        0.39069399370546176,
+        0.37275937203149406,
+        0.3556480306223129,
+        0.3393221771895329,
+        0.3237457542817644,
+        0.3088843596477481,
+        0.2947051702551811,
+        0.28117686979742307,
+        0.2682695795279726,
+        0.2559547922699536,
+        0.24420530945486515,
+        0.23299518105153724,
+        0.2222996482526195,
+        0.2120950887920191,
+        0.20235896477251572,
+        0.19306977288832505,
+        0.18420699693267165,
+        0.1757510624854792,
+        0.16768329368110083,
+        0.15998587196060585,
+        0.15264179671752337,
+        0.1456348477501244,
+        0.13894954943731377,
+        0.13257113655901093,
+        0.12648552168552965,
+        0.1206792640639329,
+        0.11513953993264475,
+        0.10985411419875583,
+        0.10481131341546858,
+        0.1
+      ],
+      "lambda_max": "max_j sqrt(mean(X0_j)^2+mean(X1_j)^2) for the standardized fold-training class matrices",
+      "candidate_count": 50,
+      "author_default_shape": "50 geometrically spaced values from lambda_max to 0.1 lambda_max"
+    }
+  }
+}
